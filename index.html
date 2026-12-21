@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شب یلدا مبارک | AK STUDIO</title>
+<meta name="claude:search" content="Interactive Persian Yalda Night website with countdown, Hafez fortune, traditions, gallery, games and greeting generator. Midnight navy, ruby and gold design with snow, light and dark themes. Similar to a cultural celebration microsite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="سایت تعاملی شب یلدا: فال حافظ، آداب و رسوم، شمارش معکوس، بازی و کارت تبریک | AK STUDIO">
+<meta property="og:title" content="شب یلدا مبارک | AK STUDIO"><meta property="og:description" content="فال حافظ، سفره‌ی یلدا، بازی‌ها و کارت تبریک"><meta property="og:type" content="website"><meta name="theme-color" content="#101629"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7EEDC;--sf:#fff;--tx:#1a1420;--mu:#6b5d55;--ac:#B51F38;--go:#a77f2e;--bd:rgba(181,31,56,.18);--sz:16px;--safe-t:env(safe-area-inset-top,0px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101629;--sf:#090B12;--tx:#F7EEDC;--mu:#b7ad9d;--ac:#d8445c;--go:#D8B46A;--bd:rgba(216,180,106,.25)}}
+:root[data-theme="dark"]{--bg:#101629;--sf:#090B12;--tx:#F7EEDC;--mu:#b7ad9d;--ac:#d8445c;--go:#D8B46A;--bd:rgba(216,180,106,.25)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;font-size:var(--sz);height:auto}
+body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;overflow-x:hidden;transition:background .5s,color .5s}
+body.rm *{animation:none!important;transition:none!important;scroll-behavior:auto}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#loader{position:fixed;inset:0;z-index:100;background:#101629;color:#F7EEDC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:opacity 1s,visibility 1s;padding:20px}
+#loader.done{opacity:0;visibility:hidden}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .pom{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#pct{font-size:1.6rem;color:#D8B46A;direction:ltr}
+.en{letter-spacing:.3em;font-family:Georgia,serif;direction:ltr}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;padding-top:var(--safe-t);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--bd)}
+nav .in{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:auto;padding:6px 16px}
+nav .logo{color:var(--go);font-weight:700;letter-spacing:.15em;font-family:Georgia,serif}
+nav ul{list-style:none;padding:0;display:flex;gap:4px}
+nav a{display:block;padding:6px 10px;border-radius:20px;color:var(--tx);text-decoration:none;font-size:.88rem;transition:.3s}
+nav a:hover,nav a.on{background:var(--ac);color:#fff}
+#burger{display:none;font-size:1.5rem;min-width:44px;min-height:44px}
+@media(max-width:900px){#burger{display:block}nav ul{position:fixed;top:56px;inset-inline:0;flex-direction:column;background:var(--bg);padding:10px 16px 20px;transform:translateY(-130%);transition:.4s;border-bottom:1px solid var(--bd);z-index:-1;margin-top:var(--safe-t)}nav ul.open{transform:none}nav a{padding:12px}}
+section{position:relative;z-index:2;padding:80px 18px;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--ac);text-align:center;margin-bottom:6px}
+h2+p{text-align:center;color:var(--mu);margin-bottom:30px}
+.dk h2{color:var(--go)}
+#home{max-width:none;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(216,180,106,.35),transparent 55%),linear-gradient(#090B12,#101629 60%,#2a1220);color:#F7EEDC;overflow:hidden;padding-top:90px}
+#stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#D8B46A,transparent),radial-gradient(1px 1px at 85% 55%,#fff,transparent),radial-gradient(1px 1px at 10% 75%,#fff,transparent);background-size:300px 300px;animation:tw 4s infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.table{position:relative;font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.3em;margin:10px 0;filter:drop-shadow(0 0 18px rgba(216,180,106,.6))}
+.candle{display:inline-block;animation:fl 1.2s infinite alternate}
+@keyframes fl{to{transform:scale(1.1) rotate(3deg);opacity:.85}}
+#home h1{font-size:clamp(2.4rem,9vw,5.5rem);color:#D8B46A;line-height:1.3;text-shadow:0 0 40px rgba(181,31,56,.6);animation:up 1.2s both}
+#home p.sub{max-width:640px;font-size:clamp(1rem,2.5vw,1.3rem);animation:up 1.4s .2s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{padding:12px 24px;border-radius:30px;border:1px solid var(--go);color:var(--go);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:.3s;background:transparent}
+.btn:hover,.btn.p{background:var(--ac);border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:.4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.story{max-width:760px;margin:auto;text-align:center;font-size:1.1rem}
+.trad{cursor:pointer;text-align:center}
+.trad:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(181,31,56,.18);border-color:var(--go)}
+.trad .e{font-size:2.6rem}.trad h3{color:var(--ac);font-size:1.1rem}.dk .trad h3{color:var(--go)}
+.trad p{color:var(--mu);font-size:.95rem}.trad .more{max-height:0;overflow:hidden;transition:max-height .5s;font-size:.9rem}
+.trad.open .more{max-height:200px;padding-top:8px}
+#cd{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cdb{width:110px;text-align:center;position:relative}
+.cdb svg{width:100%;transform:rotate(-90deg)}
+.cdb b{position:absolute;inset:0 0 22px;display:grid;place-items:center;font-size:1.7rem;direction:ltr}
+.cdb span{color:var(--mu);font-size:.9rem}
+#cdmsg{text-align:center;margin-top:20px;font-size:1.3rem;color:var(--go)}
+.bookw{perspective:900px;display:flex;justify-content:center}
+.book{width:min(320px,86vw);min-height:320px;background:linear-gradient(135deg,#B51F38,#6d1020);border:3px solid #D8B46A;border-radius:10px 22px 22px 10px;color:#F7EEDC;display:grid;place-items:center;text-align:center;padding:24px;transform-origin:right;transition:transform .9s;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.book.open{background:linear-gradient(#F7EEDC,#eadbb9);color:#2a1a20;transform:rotateY(-12deg)}
+.book .t{color:#B51F38;font-weight:700}.book .po{font-size:1.2rem;line-height:2.2;margin:8px 0}.book .it{font-size:.88rem;color:#5a4a3f}
+.fade{animation:up .7s both}
+#htxt{text-align:center;margin-top:20px}
+.tbl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:26px;border-radius:24px;background:linear-gradient(#7a1426,#B51F38);border:2px solid var(--go)}
+.obj{font-size:3rem;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:.3s}
+.obj:hover{transform:scale(1.12)}.obj.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.35) rotate(10deg)}}
+#oinfo{margin-top:16px;text-align:center;min-height:90px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.filters button{padding:8px 16px;border-radius:20px;border:1px solid var(--bd)}.filters button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gi{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:3.2rem;cursor:pointer;animation:up .6s both;transition:.3s;position:relative;overflow:hidden}
+.gi:hover{transform:scale(1.04)}.gi small{position:absolute;bottom:6px;font-size:.75rem;color:#fff;background:rgba(0,0,0,.4);padding:0 8px;border-radius:10px}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;place-items:center;color:#fff;text-align:center}
+#lb.show{display:grid}#lb .big{font-size:9rem;width:min(80vw,420px);aspect-ratio:1;display:grid;place-items:center;border-radius:20px}
+#lb button{position:absolute;font-size:2rem;color:#fff;min-width:48px;min-height:48px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.games h3{color:var(--ac);margin-bottom:8px}.dk .games h3{color:var(--go)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border-radius:10px;background:var(--ac);color:transparent;font-size:1.8rem;display:grid;place-items:center;transition:.4s}
+.mc.f{background:var(--bg);color:inherit;border:1px solid var(--go)}.mc.m{background:#2a7a4b33}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button,.sm{padding:10px;border:1px solid var(--bd);border-radius:12px;min-height:44px;transition:.2s}
+.opts button:hover:not(:disabled){border-color:var(--go)}.ok{background:#2a7a4b!important;color:#fff}.bad{background:#a02030!important;color:#fff}
+.sc{color:var(--go);font-size:.9rem;margin-bottom:6px}
+#gs{font-size:5rem;text-align:center;filter:blur(18px) grayscale(1);transition:filter .8s}#gs.rvl{filter:none}
+input[type=text],textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+#gcard{margin-top:16px;padding:26px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#101629,#3a1224);color:#F7EEDC;border:2px solid #D8B46A;font-size:1.15rem;min-height:140px;white-space:pre-line}
+#sp{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(340px,92vw);z-index:80;background:var(--sf);border-inline-end:1px solid var(--go);padding:calc(24px + var(--safe-t)) 20px 24px;transform:translateX(110%);transition:transform .45s;overflow:auto}
+html[dir=rtl] #sp{transform:translateX(110%)}html[dir=ltr] #sp{transform:translateX(-110%)}
+#sp.open{transform:none!important}
+#sp label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+footer{position:relative;z-index:2;text-align:center;padding:70px 18px 40px;background:#090B12;color:#F7EEDC}
+footer h2{color:#D8B46A;font-size:clamp(1.2rem,3.5vw,2rem);line-height:2}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:20px 0}footer a{color:#D8B46A}
+#top{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--ac);color:#fff;opacity:0;pointer-events:none;transition:.4s}
+#top.show{opacity:1;pointer-events:auto}
+#fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-start:18px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--sf);border:1px solid var(--go);font-size:1.3rem}
+.rv{opacity:0;transform:translateY(30px);transition:1s}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;background:radial-gradient(circle,var(--go) 1px,transparent 1.6px) 0 0/28px 28px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--ac),var(--go))}
+h2{font-weight:900}h2::after{content:"";display:block;width:110px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--go),transparent)}
+section+section::before{content:"✦";display:block;text-align:center;color:var(--go);opacity:.6;margin:-50px 0 30px}
+.card{background:color-mix(in srgb,var(--sf) 82%,transparent);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.trad{transition:transform .25s,box-shadow .4s,border-color .4s}
+.in .grid>.card{animation:up .8s both}
+.btn.p{background:linear-gradient(135deg,var(--ac),#7a1426);color:#fff;box-shadow:0 8px 24px rgba(181,31,56,.35)}
+#home>*:not(#stars):not(#moon):not(#mtn):not(.scrollhint){position:relative;z-index:2}
+#moon{position:absolute;top:14%;inset-inline-end:12%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#D8B46A);box-shadow:0 0 90px 34px rgba(216,180,106,.32);will-change:transform}
+#mtn{position:absolute;bottom:0;left:0;width:100%;height:24%;z-index:1;will-change:transform}
+.eb{letter-spacing:.35em;color:#D8B46A;font-size:.75rem;opacity:.85;margin-bottom:14px;direction:ltr;font-family:Georgia,serif}
+.arch{width:min(230px,62vw);height:270px;border:3px solid #D8B46A;border-radius:115px 115px 14px 14px;background:linear-gradient(#0b1030,#2a1220);box-shadow:0 0 70px rgba(216,180,106,.35),inset 0 0 40px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;overflow:hidden;margin-bottom:10px}
+.arch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 30% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 35%,#fff,transparent),radial-gradient(2px 2px at 50% 55%,#D8B46A,transparent),radial-gradient(1.5px 1.5px at 20% 60%,#fff,transparent);animation:tw 3s infinite alternate}
+.arch .table{margin:0;font-size:2.4rem}
+#home h1{background:linear-gradient(90deg,#D8B46A,#fff3c9,#D8B46A,#fff3c9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 24px rgba(181,31,56,.55));animation:up 1.2s both,shm 6s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.scrollhint{position:absolute;bottom:26px;z-index:3;width:24px;height:40px;border:2px solid #D8B46A;border-radius:14px;opacity:.8}
+.scrollhint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#D8B46A;animation:sd 1.6s infinite}
+@keyframes sd{to{transform:translateY(14px);opacity:0}}
+.book:not(.open){animation:bf 4s ease-in-out infinite alternate;box-shadow:0 0 50px rgba(216,180,106,.35),0 20px 40px rgba(0,0,0,.35)}
+@keyframes bf{to{transform:translateY(-10px)}}
+footer{background:radial-gradient(ellipse at 50% 0,rgba(181,31,56,.28),transparent 60%),#090B12}.rv.in{opacity:1;transform:none}
+
+svg.ic{width:1em;height:1em;vertical-align:-.12em}
+.mc:not(.f):not(.m){font-size:0}
+body{counter-reset:s}section:not(#home){counter-increment:s}
+h2{text-align:start}h2::before{content:"0" counter(s);display:block;font:400 .8rem Georgia,serif;letter-spacing:.4em;color:var(--go);direction:ltr;text-align:start;margin-bottom:6px}
+#trad .grid~h2::before{content:"◆"}
+h2::after{margin:12px 0 0;width:48px;background:var(--go)}h2+p{text-align:start;margin-bottom:34px}
+section+section::before{display:none}
+.card,.tbl,#gcard,#oinfo,.gi,.mc,input,select,.opts button,.sm,.filters button{border-radius:3px!important}
+.card{background:transparent;backdrop-filter:none;box-shadow:none;border-top:2px solid var(--go)}
+.btn{border-radius:0;letter-spacing:.04em;padding:13px 28px}
+nav{background:transparent}nav a{border-radius:0;font-size:.82rem;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{background:none;color:var(--go);border-bottom-color:var(--go)}
+#home{align-items:stretch;text-align:start;padding:120px 6vw 90px;background:radial-gradient(60% 50% at 75% 45%,rgba(181,31,56,.4),transparent 70%),radial-gradient(40% 40% at 15% 100%,rgba(216,180,106,.18),transparent),linear-gradient(#07090f,#101629)}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1200px;margin:auto;width:100%}
+#home h1{font-size:clamp(3rem,10vw,7rem);line-height:1.2;margin:8px 0}
+#home p.sub{max-width:520px;margin:0;font-weight:300}.btns{justify-content:flex-start}
+.hv{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.hv::before,.hv::after{content:"";position:absolute;border:1px solid rgba(216,180,106,.45);border-radius:50%}
+.hv::before{inset:6%}.hv::after{inset:-2%;border-style:dashed;opacity:.45;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bp{width:68%;filter:drop-shadow(0 0 60px rgba(181,31,56,.7));animation:bf 5s ease-in-out infinite alternate}
+.cn{position:absolute;font-size:2.6rem}.c1{inset-inline-start:2%;bottom:18%}.c2{inset-inline-end:6%;top:12%}.c3{inset-inline-end:0;bottom:12%;font-size:3rem}
+#moon{width:44px;height:44px;top:16%;inset-inline-end:auto;inset-inline-start:6%;box-shadow:0 0 70px 24px rgba(216,180,106,.25)}
+@media(max-width:800px){.hg{grid-template-columns:1fr}.hv{max-width:300px;margin:auto;order:-1}#home{padding-top:90px}}
+
+.cn{width:2.8rem;height:2.8rem;font-size:0}.c2{width:3.4rem;height:3.4rem}.c3{width:3.8rem;height:3.8rem}
+section{padding:110px 20px}h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#home::after{content:"";position:absolute;inset:16px;border:1px solid rgba(216,180,106,.28);pointer-events:none;z-index:3}
+.mq{position:relative;z-index:2;direction:ltr;overflow:hidden;white-space:nowrap;border-block:1px solid var(--bd);background:var(--sf);padding:14px 0}
+.mq div{display:inline-block;color:var(--go);font-size:1.05rem;letter-spacing:.25em;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.story{text-align:start;font-size:1.25rem;line-height:2.3;max-width:860px;margin:0 auto;border-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:860px;margin:40px auto 0;border-top:1px solid var(--bd)}
+.stats>div{padding:24px 10px;text-align:center;border-inline-end:1px solid var(--bd)}.stats>div:last-child{border:0}
+.stats b{display:block;font-size:2.1rem;font-weight:900;color:var(--go)}.stats span{color:var(--mu);font-size:.85rem}
+.gi{box-shadow:inset 0 0 0 1px rgba(216,180,106,.45)}
+.trad .e{height:3.4rem;display:grid;place-items:center;margin-bottom:6px}
+footer::before{content:"YALDA";display:block;font:900 clamp(4rem,20vw,13rem)/1 Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(216,180,106,.35);letter-spacing:.05em;margin-bottom:24px;direction:ltr}
+.ring .pom svg{transform:none;width:76px;height:76px;filter:drop-shadow(0 0 18px rgba(181,31,56,.7))}
+.c4{width:4.6rem;height:4.6rem;inset-inline-start:8%;top:14%;filter:drop-shadow(0 0 22px rgba(181,31,56,.5))}
+
+.btn{border-radius:999px;padding:13px 30px}
+.btn.p{box-shadow:0 10px 30px rgba(181,31,56,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:hover{box-shadow:0 12px 34px rgba(216,180,106,.3)}
+.filters button,.sm,.opts button{border-radius:999px!important}
+.opts button,.sm{padding:10px 18px}
+.card{border-radius:22px!important;border:1px solid var(--bd);border-top:1px solid var(--bd);background:color-mix(in srgb,var(--sf) 58%,transparent);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(216,180,106,.45),0 14px 40px rgba(0,0,0,.12)}
+.mc,.gi,input,select,textarea{border-radius:16px!important}
+.tbl{border-radius:30px!important}#gcard{border-radius:26px!important}#oinfo{border-radius:20px!important}
+nav a{border-radius:999px;border:0}nav a:hover,nav a.on{background:rgba(216,180,106,.16);color:var(--go)}
+body::before{opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 4l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z' fill='none' stroke='%23D8B46A'/%3E%3C/svg%3E") 0 0/80px 80px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 80%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 80%)}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bg i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform;animation:dr 28s ease-in-out infinite alternate}
+#bg i:nth-child(1){background:#B51F38;top:-20%;inset-inline-start:-15%}
+#bg i:nth-child(2){background:#D8B46A;opacity:.22;bottom:-25%;inset-inline-end:-15%;animation-duration:36s}
+#bg i:nth-child(3){background:#2b3f8f;top:30%;left:35%;opacity:.35;animation-duration:44s}
+:root[data-theme="light"] #bg i{opacity:.17}
+@keyframes dr{to{transform:translate(12vw,10vh) scale(1.2)}}
+@media(max-width:700px){#bg i{filter:blur(55px)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;background:radial-gradient(circle,rgba(216,180,106,.17),transparent 65%)}
+#snow{z-index:3}
+.rays{position:absolute;width:200%;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:repeating-conic-gradient(rgba(216,180,106,.17) 0 3deg,transparent 3deg 15deg);-webkit-mask-image:radial-gradient(circle,#000,transparent 60%);mask-image:radial-gradient(circle,#000,transparent 60%);animation:spin 100s linear infinite;pointer-events:none}
+.bp{position:relative;z-index:1}
+.ss{position:absolute;top:8%;inset-inline-start:60%;width:150px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;z-index:1;animation:sht 8s 2s infinite}
+.ss.s2{top:26%;inset-inline-start:25%;animation-delay:6s;animation-duration:11s}
+@keyframes sht{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}3%{opacity:1}12%{opacity:0;transform:translate(-440px,308px) rotate(-35deg)}100%{opacity:0}}
+
+#snow{z-index:1}#home{z-index:0}
+.book.open{width:min(580px,92vw);min-height:0;transform:none;padding:36px 26px 30px;border-radius:28px;background:linear-gradient(160deg,rgba(16,22,41,.97),rgba(9,11,18,.97));color:#F7EEDC;border:1px solid #D8B46A;box-shadow:0 0 0 6px rgba(216,180,106,.1),0 30px 70px rgba(0,0,0,.45)}
+.book.open #bk{width:100%}
+.book .t{display:inline-block;color:#D8B46A;font-size:1.05rem;font-weight:700;border:1px solid rgba(216,180,106,.6);border-radius:999px;padding:2px 20px}
+.book .po{font-size:clamp(1.35rem,4.6vw,1.85rem);line-height:2.4;color:#F7EEDC;font-weight:700;margin:16px 0}
+.book .it{margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(216,180,106,.12);border-inline-start:3px solid #D8B46A;color:#F7EEDC;font-size:1.02rem;line-height:2;text-align:start}
+.book .it b{display:block;color:#D8B46A;margin-bottom:2px}
+.trad p,.trad .more{font-size:1rem;color:var(--tx);opacity:.88}
+
+#htxt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cnt{font-size:.8rem;color:#b7ad9d;letter-spacing:.1em;margin-bottom:10px}
+.book{position:relative}
+.book.open{animation:opn .9s both}
+@keyframes opn{from{transform:perspective(900px) rotateY(80deg);opacity:.2}}
+.book.open::before{content:"❖";position:absolute;top:10px;left:50%;translate:-50% 0;color:#D8B46A;opacity:.7}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.card:hover{border-color:var(--go);box-shadow:inset 0 1px 0 var(--go),0 20px 50px rgba(181,31,56,.25)}
+::selection{background:var(--ac);color:#fff}html{scrollbar-width:thin;scrollbar-color:var(--go) transparent}
+.creator{display:flex;align-items:center;gap:28px;max-width:640px;margin:auto;padding:30px}
+.mono{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 2rem Georgia,serif;letter-spacing:.1em;color:#D8B46A;border:2px solid #D8B46A;background:radial-gradient(circle,rgba(181,31,56,.55),transparent 70%);box-shadow:0 0 40px rgba(216,180,106,.25)}
+.creator h3{font-size:1.8rem;line-height:1.5}.creator .en{letter-spacing:.3em;direction:ltr;text-align:start;font-family:Georgia,serif;color:var(--mu)}.creator .gold{color:var(--go);font-weight:700}.creator .stl{margin:10px 0 0;color:var(--mu);font-size:.9rem}
+@media(max-width:560px){.creator{flex-direction:column;text-align:center}.creator .en{text-align:center}}
+@media(max-width:1100px){nav a{padding:6px 7px;font-size:.78rem}}
+
+.scene{display:block;width:min(100%,640px);margin:0 auto 26px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.mi{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.mi p{flex:1}.mi button{min-width:36px;min-height:36px;color:var(--ac)}
+#ml{margin-top:14px}
+@media(max-width:1200px){nav a{padding:6px 6px;font-size:.78rem}}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg1" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ef5a73"/><stop offset=".5" stop-color="#B51F38"/><stop offset="1" stop-color="#4d0a17"/></radialGradient><symbol id="pom" viewBox="0 0 64 64"><path d="M32 17c-14 0-23 9-23 21 0 11 9 19 23 19s23-8 23-19c0-12-9-21-23-21z" fill="url(#pg1)"/><path d="M22 21l2-10 5 6 3-8 3 8 5-6 2 10z" fill="#8a1a2e"/><path d="M22 21h20" stroke="#D8B46A" stroke-width="1.5"/><ellipse cx="24" cy="31" rx="4.5" ry="8" fill="#fff" opacity=".2" transform="rotate(20 24 31)"/></symbol><symbol id="melon" viewBox="0 0 64 64"><path d="M5 24a27 27 0 0 0 54 0z" fill="#2f7a46"/><path d="M9 24a23 23 0 0 0 46 0z" fill="#f1e6c4"/><path d="M12 24a20 20 0 0 0 40 0z" fill="#e0314b"/><g fill="#1a1420"><ellipse cx="23" cy="33" rx="1.6" ry="2.6"/><ellipse cx="32" cy="38" rx="1.6" ry="2.6"/><ellipse cx="41" cy="33" rx="1.6" ry="2.6"/></g></symbol><symbol id="candle" viewBox="0 0 64 64"><rect x="26" y="28" width="12" height="26" rx="2" fill="#F7EEDC"/><path d="M32 8c7 8 5 13 0 17-5-4-7-9 0-17z" fill="#D8B46A"/><path d="M32 15c3 3 2 6 0 8-2-2-3-5 0-8z" fill="#fff3c9"/><rect x="20" y="52" width="24" height="5" rx="2.5" fill="#D8B46A"/></symbol><symbol id="book" viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="3" fill="#B51F38"/><rect x="12" y="8" width="6" height="48" fill="#7a1426"/><circle cx="35" cy="32" r="12" fill="none" stroke="#D8B46A" stroke-width="2"/><path d="M35 24l3 8-3 8-3-8z" fill="#D8B46A"/></symbol><symbol id="nuts" viewBox="0 0 64 64"><ellipse cx="22" cy="38" rx="9" ry="15" fill="#c8995a" transform="rotate(-25 22 38)"/><ellipse cx="43" cy="40" rx="8" ry="12" fill="#9bb86a" transform="rotate(20 43 40)"/><ellipse cx="33" cy="24" rx="7" ry="11" fill="#e2c28a" transform="rotate(5 33 24)"/></symbol><symbol id="tea" viewBox="0 0 64 64"><path d="M19 12h26l-3 38a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#b5441f"/><path d="M19 12h26l-.7 8H19.7z" fill="#fff" opacity=".3"/><rect x="12" y="54" width="40" height="4" rx="2" fill="#D8B46A"/></symbol><symbol id="boteh" viewBox="0 0 64 64"><path d="M36 6c14 6 18 22 8 36-6 9-19 13-27 6-8-8 1-17 9-12 6 3 10-2 8-8-2-6-1-14 2-22z" fill="#B51F38" stroke="#D8B46A" stroke-width="2"/><circle cx="31" cy="42" r="4" fill="#D8B46A"/></symbol><symbol id="moon" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 40A19 19 0 0 1 40 8z" fill="#D8B46A"/></symbol><symbol id="sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="#D8B46A"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M14 50l6-6M44 20l6-6" stroke="#D8B46A" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="scroll" viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="3" fill="#F7EEDC"/><path d="M22 21h20M22 29h20M22 37h13" stroke="#B51F38" stroke-width="2.5"/><rect x="11" y="7" width="42" height="6" rx="3" fill="#D8B46A"/><rect x="11" y="51" width="42" height="6" rx="3" fill="#D8B46A"/></symbol><symbol id="snowf" viewBox="0 0 64 64"><path d="M32 8v48M11 20l42 24M11 44l42-24" stroke="#bcd6ff" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="pomcut" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#B51F38"/><circle cx="32" cy="32" r="25" fill="#f4e2c6"/><g fill="#d9283f" stroke="#8f1228" stroke-width=".8"><circle cx="32" cy="14" r="5"/><circle cx="46" cy="20" r="5"/><circle cx="50" cy="34" r="5"/><circle cx="44" cy="47" r="5"/><circle cx="30" cy="51" r="5"/><circle cx="17" cy="45" r="5"/><circle cx="13" cy="30" r="5"/><circle cx="20" cy="18" r="5"/><circle cx="32" cy="27" r="4.5"/><circle cx="40" cy="36" r="4.5"/><circle cx="29" cy="40" r="4.5"/><circle cx="22" cy="31" r="4.5"/></g></symbol></defs></svg>
+<div id="loader" role="status" aria-live="polite">
+<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="3"/><circle id="lc" cx="50" cy="50" r="44" fill="none" stroke="#D8B46A" stroke-width="3" stroke-dasharray="276.5" stroke-dashoffset="276.5" stroke-linecap="round"/></svg><div class="pom" id="pom"><svg class='ic' viewBox='0 0 64 64'><use href='#pom'/></svg></div></div>
+<div id="pct">0%</div>
+<h1 class="en" style="font-size:1.5rem;color:#D8B46A">YALDA NIGHT</h1>
+<p class="en" style="font-size:.7rem;max-width:300px">THE LONGEST NIGHT, THE WARMEST MEMORIES</p>
+<p class="en" style="font-size:.7rem;color:#B51F38">AK STUDIO</p>
+</div>
+<div id="pg"></div><div id="bg" aria-hidden="true"><i></i><i></i><i></i></div><div id="glow" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
+<nav><div class="in"><span class="logo">AK STUDIO</span>
+<ul id="nl">
+<li><a href="#home" data-en="Home">خانه</a></li><li><a href="#story" data-en="Story">داستان یلدا</a></li><li><a href="#trad" data-en="Traditions">آداب و رسوم</a></li><li><a href="#hafez" data-en="Hafez">فال حافظ</a></li><li><a href="#gallery" data-en="Gallery">گالری</a></li><li><a href="#count" data-en="Countdown">شمارش معکوس</a></li><li><a href="#fun" data-en="Games">سرگرمی‌ها</a></li><li><a href="#memo" data-en="Memories">خاطره‌ها</a></li><li><a href="#about" data-en="Creator">سازنده</a></li><li><a href="#set" data-en="Settings">تنظیمات</a></li>
+</ul><button id="burger" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
+
+<section id="home"><div id="stars"></div><i class="ss"></i><i class="ss s2"></i><div id="moon"></div><svg id="mtn" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V120L150 60 300 130 480 40 650 140 820 70 1000 130 1200 80V200Z" fill="#0b0f20"/><path d="M0 200V150L200 110 380 160 560 100 760 165 960 115 1200 160V200Z" fill="#07090f"/></svg>
+<div class="hg"><div class="ht"><p class="eb">YALDA · THE LONGEST NIGHT</p><h1 data-en="Happy Yalda Night">شب یلدا مبارک</h1><p class="sub" data-en="A night to be together, tell stories and make lasting memories">شبی برای کنار هم بودن، قصه گفتن و ساختن خاطره‌های ماندگار</p><div class="btns"><a class="btn p" href="#story" data-en="Enter the world of Yalda">ورود به دنیای یلدا</a><a class="btn" href="#trad" data-en="Discover traditions">کشف رسم و رسوم یلدا</a><a class="btn" href="#hafez" data-en="Try Hafez fortune">تجربه فال حافظ</a></div></div><div class="hv" aria-hidden="true"><div class="rays"></div><svg class="bp" viewBox="0 0 64 64"><use href="#pom"/></svg><svg class="cn c1 candle" viewBox="0 0 64 64"><use href="#candle"/></svg><svg class="cn c2 candle" viewBox="0 0 64 64"><use href="#candle"/></svg><svg class="cn c4" viewBox="0 0 64 64"><use href="#pomcut"/></svg><svg class="cn c3" viewBox="0 0 64 64"><use href="#melon"/></svg></div></div><div class="scrollhint" aria-hidden="true"></div></section>
+
+<div class="mq" aria-hidden="true"><div>انار ✦ هندوانه ✦ حافظ ✦ شمع ✦ آجیل ✦ شاهنامه ✦ قصه ✦ انار ✦ هندوانه ✦ حافظ ✦ شمع ✦ آجیل ✦ شاهنامه ✦ قصه ✦ انار ✦ هندوانه ✦ حافظ ✦ شمع ✦ آجیل ✦ شاهنامه ✦ قصه ✦ انار ✦ هندوانه ✦ حافظ ✦ شمع ✦ آجیل ✦ شاهنامه ✦ قصه ✦ </div></div>
+<section id="story" class="rv"><h2 data-en="The Story of Yalda">داستان یلدا</h2><p data-en="The longest night of the year">بلندترین شب سال</p>
+<div class="card story" data-en="Yalda is celebrated on the eve of the winter solstice, the longest night of the year. The word comes from Syriac and means birth. Families gather, eat pomegranate and watermelon, read poetry and wait together for the sun to return. In 2022 the tradition was inscribed on UNESCO's list of intangible cultural heritage.">یلدا در شب انقلاب زمستانی، یعنی بلندترین شب سال، جشن گرفته می‌شود. واژه‌ی «یلدا» ریشه‌ی سریانی دارد و به معنی تولد است. خانواده‌ها دور هم جمع می‌شوند، انار و هندوانه می‌خورند، شعر می‌خوانند و با هم منتظر بازگشت خورشید می‌مانند. این سنت در سال ۲۰۲۲ در فهرست میراث فرهنگی ناملموس یونسکو ثبت شد.</div><div class="stats"><div><b data-en="Dec 21">۲۱ دسامبر</b><span data-en="Winter solstice">انقلاب زمستانی</span></div><div><b>۲۰۲۲</b><span data-en="UNESCO listing">ثبت در فهرست یونسکو</span></div><div><b data-en="Birth">تولد</b><span data-en="Meaning of Yalda">معنی واژه‌ی یلدا</span></div></div></section>
+
+<section id="trad" class="rv"><h2 data-en="Customs & Traditions">آداب و رسوم</h2><p data-en="Tap a card for more">برای جزئیات روی کارت‌ها بزنید</p><div class="grid" id="tg"></div>
+<h2 style="margin-top:60px" data-en="The Yalda Table">سفره‌ی یلدا</h2><p data-en="Tap an object to explore">روی هر شیء بزنید</p>
+<svg class="scene" viewBox="0 0 420 150" role="img" aria-label="سفره یلدا"><defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B51F38"/><stop offset="1" stop-color="#5d0f1e"/></linearGradient></defs><path d="M22 74h376l22 76H0z" fill="url(#cl)" stroke="#D8B46A" stroke-width="2"/><path d="M12 124h396" stroke="#D8B46A" stroke-dasharray="6 5" opacity=".7"/><use href="#candle" x="14" y="8" width="62" height="62"/><use href="#book" x="78" y="16" width="58" height="58"/><use href="#melon" x="138" y="24" width="80" height="80"/><use href="#pom" x="222" y="8" width="70" height="70"/><use href="#nuts" x="298" y="18" width="58" height="58"/><use href="#tea" x="358" y="10" width="60" height="64"/></svg><div class="tbl" id="tb"></div><div id="oinfo" class="card"></div></section>
+
+<section id="hafez" class="rv"><h2 data-en="Hafez Fortune">فال حافظ</h2><p data-en="Open the book with an intention">با نیت دل، دیوان را باز کنید</p>
+<div class="bookw"><button class="book" id="book" aria-label="Open the Hafez book"><div id="bk"><div style="font-size:3rem">📖</div><div style="font-size:1.6rem;color:#D8B46A">دیوان حافظ</div></div></button></div>
+<div id="htxt"><button class="btn p" id="hbtn" data-en="Receive a fortune">فال بگیر</button><button class="btn" id="hcp" data-en="Copy">کپی</button></div><div id="grp" style="text-align:center;margin-top:22px"><input type="text" id="pl" aria-label="players" placeholder="حالت دورهمی: اسم‌ها را با ویرگول جدا کنید" style="max-width:400px;display:inline-block"> <button class="btn" id="plb" data-en="Start gathering">شروع دورهمی</button><p id="turn" style="margin-top:8px;color:var(--go)"></p></div></section>
+
+<section id="gallery" class="rv"><h2 data-en="Gallery">گالری</h2><p data-en="Illustrated moments of the night">لحظه‌هایی از شب یلدا</p><div class="filters" id="gf"></div><div class="gal" id="gg"></div></section>
+
+<section id="count" class="rv"><h2 data-en="Countdown to Yalda">شمارش معکوس تا یلدا</h2><p data-en="Until sunset on 30 Azar, when Yalda night begins">تا غروب ۳۰ آذر، آغاز شب یلدا</p><div id="cd"></div><div id="cdmsg"></div></section>
+
+<section id="fun" class="rv"><h2 data-en="Games & Fun">سرگرمی‌ها</h2><p data-en="Four playable games">چهار بازی واقعی</p>
+<div class="games">
+<div class="card"><h3 data-en="Yalda Memory">حافظه یلدا</h3><div class="sc" id="ms"></div><div class="mem" id="mem"></div><button class="sm" id="mr" data-en="Restart">شروع دوباره</button></div>
+<div class="card"><h3 data-en="Yalda Quiz">کوییز یلدا</h3><div class="sc" id="qs"></div><div id="qq"></div></div>
+<div class="card"><h3 data-en="Guess the Symbol">نماد را حدس بزن</h3><div class="sc" id="gsc"></div><div id="gs"></div><div class="opts" id="go"></div></div>
+<div class="card"><h3 data-en="Persian Riddles">چیستان</h3><div class="sc" id="rs"></div><p id="rq"></p><input type="text" id="ri" aria-label="answer" placeholder="…"><div class="opts"><button id="rc" data-en="Check">بررسی</button><button id="rn" data-en="Next riddle">چیستان بعدی</button></div><p id="rf"></p></div>
+</div>
+<div class="card" id="best" style="margin-top:16px"></div>
+<div class="card" style="margin-top:16px"><h3 style="color:var(--ac)" data-en="Greeting Generator">تبریک‌ساز یلدا</h3>
+<select id="gst" aria-label="style"><option value="0">رسمی</option><option value="1">دوستانه</option><option value="2">ادبی</option><option value="3">محبت‌آمیز (عمومی)</option><option value="4">خانوادگی</option></select>
+<div class="btns"><button class="btn p" id="gen" data-en="Generate">بساز</button><button class="btn" id="cp" data-en="Copy">کپی</button><button class="btn" id="sh" data-en="Share">اشتراک</button><button class="btn" id="gimgb" data-en="Card image">تصویر کارت</button></div><input type="text" id="gname" aria-label="name" placeholder="نام شما یا گیرنده (اختیاری)" style="margin-top:12px"><div id="gcard">شب یلدا مبارک ✨</div><img id="gimg" alt="کارت تبریک" style="display:none;max-width:100%;border-radius:18px;margin-top:14px"><p id="gtip" style="display:none;font-size:.85rem;color:var(--mu)">برای ذخیره، روی تصویر نگه دارید یا از دکمه‌ی اشتراک استفاده کنید.</p></div></section>
+
+<section id="memo" class="rv"><h2 data-en="My Memories">خاطره‌های من</h2><p data-en="Saved only on your device">فقط روی دستگاه خودتان ذخیره می‌شود</p><div class="card" style="max-width:720px;margin:auto"><textarea id="mt" rows="3" aria-label="memory" placeholder="خاطره‌ی یلدای امسال را بنویسید…"></textarea><div class="btns"><button class="btn p" id="ma" data-en="Save">ذخیره</button></div><div id="ml"></div></div></section>
+<section id="about" class="rv"><h2 data-en="The Creator">سازنده</h2><p data-en="Designed and developed with love for Persian culture">طراحی و توسعه با عشق به فرهنگ ایران</p><div class="card creator"><div class="mono">AK</div><div><h3>آرشو کریمیان</h3><div class="en">ARSHO KARIMIAN</div><p class="stl" data-en="Studio">استودیو</p><div class="en gold">AK STUDIO</div></div></div></section>
+
+<section id="set"><h2 data-en="Settings">تنظیمات</h2><p data-en="Open the settings panel from the ⚙️ button">پنل تنظیمات را با دکمه ⚙️ باز کنید</p><div style="text-align:center"><button class="btn p" id="opset" data-en="Open settings">باز کردن تنظیمات</button></div></section>
+
+<aside id="sp" aria-label="Settings" aria-hidden="true">
+<h3 data-en="Settings">تنظیمات</h3>
+<label><span data-en="Dark theme">تم تاریک</span><input type="checkbox" id="s-theme"></label>
+<label><span data-en="English">English</span><input type="checkbox" id="s-lang"></label>
+<label><span data-en="Sound effects">صدای دکمه‌ها</span><input type="checkbox" id="s-snd"></label>
+<label><span data-en="Background music">موسیقی زمینه</span><input type="checkbox" id="s-mus"></label>
+<label><span data-en="Volume">بلندی صدا</span><input type="range" id="s-vol" min="0" max="1" step=".05"></label>
+<label><span data-en="Animation intensity">شدت انیمیشن</span><input type="range" id="s-int" min="0" max="1" step=".1"></label>
+<label><span data-en="Reduced motion">کاهش حرکت</span><input type="checkbox" id="s-rm"></label>
+<label><span data-en="Font size">اندازه فونت</span><input type="range" id="s-fs" min="14" max="22" step="1"></label>
+<label><span data-en="Background effects">جلوه‌های پس‌زمینه</span><input type="checkbox" id="s-fx"></label>
+<div class="btns"><button class="btn" id="s-rs" data-en="Reset to defaults">بازگردانی پیش‌فرض</button><button class="btn p" id="s-cl" data-en="Close">بستن</button></div>
+</aside>
+<button id="fab" aria-label="Settings">⚙️</button><button id="top" aria-label="Top">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true"><button style="top:12px;inset-inline-end:12px" id="lx" aria-label="Close">✕</button><button style="inset-inline-start:12px" id="lp" aria-label="Prev">‹</button><button style="inset-inline-end:12px" id="ln" aria-label="Next">›</button><div><div class="big" id="lbi"></div><p id="lbt"></p></div></div>
+
+<footer><h2>یلدا فقط یک شب نیست؛<br>بهانه‌ای است برای با هم بودن و ساختن خاطراتی که همیشه می‌مانند.</h2>
+<div class="links"><a href="#home">خانه</a><a href="#trad">آداب و رسوم</a><a href="#hafez">فال حافظ</a><a href="#fun">سرگرمی‌ها</a><a href="#about">سازنده</a></div>
+<p class="en" style="color:#D8B46A">AK STUDIO</p><p style="font-size:.85rem;color:#b7ad9d">طراحی و توسعه: آرشو کریمیان (ARSHO KARIMIAN) · AK STUDIO · © <span id="yr"></span> همه حقوق محفوظ است</p></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I=n=>"<svg class='ic' viewBox='0 0 64 64'><use href='#"+n+"'/></svg>";const PM=I('pom');const D={theme:null,lang:'fa',snd:true,mus:false,vol:.4,int:1,rm:false,fs:16,fx:true};
+let S={...D};
+const ls={get(){try{return JSON.parse(localStorage.getItem('yalda'))||null}catch(e){return null}},set(v){try{localStorage.setItem('yalda',JSON.stringify(v))}catch(e){}}};
+const saved=ls.get();if(saved)S={...D,...saved};
+const sysDark=matchMedia('(prefers-color-scheme:dark)').matches;
+$$('[data-en]').forEach(e=>e.dataset.fa=e.textContent);
+/* audio */
+let AC,mg,musNodes=[];
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function beep(f=620,d=.12){if(!S.snd||!ac())return;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.08*S.vol*2;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function music(on){if(!ac())return;if(on&&!musNodes.length){mg=AC.createGain();mg.gain.value=S.vol*.12;mg.connect(AC.destination);[146.8,220,261.6,329.6].forEach((f,i)=>{const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain();o.type='triangle';o.frequency.value=f;l.frequency.value=.1+i*.07;lg.gain.value=.4;const g=AC.createGain();g.gain.value=.5;l.connect(lg);lg.connect(g.gain);o.connect(g).connect(mg);o.start();l.start();musNodes.push(o,l)})}else if(!on){musNodes.forEach(n=>{try{n.stop()}catch(e){}});musNodes=[]}}
+document.addEventListener('click',e=>{if(e.target.closest('button,a'))beep()});
+/* settings apply */
+function apply(){const r=document.documentElement,dark=S.theme?S.theme==='dark':sysDark;
+r.dataset.theme=dark?'dark':'light';document.body.classList.toggle('dk',dark);
+r.lang=S.lang;r.dir=S.lang==='fa'?'rtl':'ltr';r.style.setProperty('--sz',S.fs+'px');
+document.body.classList.toggle('rm',S.rm||matchMedia('(prefers-reduced-motion:reduce)').matches);
+$$('[data-en]').forEach(e=>e.textContent=S.lang==='en'?e.dataset.en:e.dataset.fa);
+$('#s-theme').checked=dark;$('#s-lang').checked=S.lang==='en';$('#s-snd').checked=S.snd;$('#s-mus').checked=S.mus;$('#s-vol').value=S.vol;$('#s-int').value=S.int;$('#s-rm').checked=S.rm;$('#s-fs').value=S.fs;$('#s-fx').checked=S.fx;
+if(mg)mg.gain.value=S.vol*.12;$('#snow').style.display=S.fx?'block':'none';ls.set(S)}
+const bind=(id,k,t)=>$(id).addEventListener('input',e=>{const v=e.target;S[k]=t(v);if(k==='mus')music(S.mus);apply()});
+bind('#s-theme','theme',v=>v.checked?'dark':'light');bind('#s-lang','lang',v=>v.checked?'en':'fa');bind('#s-snd','snd',v=>v.checked);bind('#s-mus','mus',v=>v.checked);bind('#s-vol','vol',v=>+v.value);bind('#s-int','int',v=>+v.value);bind('#s-rm','rm',v=>v.checked);bind('#s-fs','fs',v=>+v.value);bind('#s-fx','fx',v=>v.checked);
+$('#s-rs').onclick=()=>{S={...D};music(false);apply()};
+const sp=$('#sp'),tog=o=>{sp.classList.toggle('open',o);sp.setAttribute('aria-hidden',!o)};
+$('#fab').onclick=()=>tog(!sp.classList.contains('open'));$('#opset').onclick=()=>tog(true);$('#s-cl').onclick=()=>tog(false);
+$('#burger').onclick=()=>{const o=$('#nl').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#nl a').forEach(a=>a.onclick=()=>$('#nl').classList.remove('open'));
+/* snow */
+const cv=$('#snow'),cx=cv.getContext('2d');let fl=[],em=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;const n=Math.round((innerWidth<700?35:80)*S.int);fl=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,v:Math.random()*.8+.3,g:Math.random()<.2}));em=Array.from({length:innerWidth<700?10:22},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*3+2,v:Math.random()*.6+.25,p:Math.random()*6}))}
+addEventListener('resize',rs);
+function snow(){if(S.fx&&!document.body.classList.contains('rm')&&!document.hidden){cx.clearRect(0,0,cv.width,cv.height);const n=Math.round(fl.length*Math.max(S.int,.05));for(let i=0;i<n;i++){const f=fl[i];f.y+=f.v*(.4+S.int);f.x+=Math.sin(f.y/40)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.fillStyle=f.g?'rgba(216,180,106,.7)':'rgba(255,255,255,.75)';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()}if(S.int>0)for(const e of em){e.y-=e.v;e.p+=.03;e.x+=Math.sin(e.p)*.5;if(e.y<-20){e.y=cv.height+20;e.x=Math.random()*cv.width}const a=.35+.35*Math.sin(e.p*2),g=cx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r*5);g.addColorStop(0,'rgba(255,214,130,'+a+')');g.addColorStop(1,'rgba(216,180,106,0)');cx.fillStyle=g;cx.beginPath();cx.arc(e.x,e.y,e.r*5,0,6.3);cx.fill()}}requestAnimationFrame(snow)}
+/* data */
+const T=[[I('scroll'),'تاریخچه شب یلدا','ریشه در ایران باستان و آیین‌های بزرگداشت پیروزی نور بر تاریکی.','یلدا در تقویم‌های کهن ایرانی با پایان پاییز و آغاز زمستان پیوند خورده است.','History'],
+[I('moon'),'فلسفه بلندترین شب','پس از این شب، روزها بلندتر می‌شوند و امید به روشنایی بازمی‌گردد.','شب یلدا نمادی از صبر، انتظار و امید به نور است.','Philosophy'],
+[I('book'),'حافظ‌خوانی','باز کردن دیوان حافظ و گرفتن فال، رسمی جاافتاده در این شب.','معمولاً بزرگ‌ترِ جمع شعر را می‌خواند و دیگران گوش می‌دهند.','Hafez reading'],
+[I('sun'),'شاهنامه‌خوانی','خواندن داستان‌های فردوسی در کنار خانواده و قصه‌گویی از پهلوانان.','در بسیاری از خانواده‌ها خواندن بخشی از شاهنامه سنت شب است.','Shahnameh'],
+[I('melon'),'هندوانه و انار','میوه‌هایی که رنگ سرخشان نماد گرمی و زندگی است.','خوردن هندوانه در این شب به باور قدیمی‌ها سلامت تابستان را به زمستان می‌آورد.','Watermelon & pomegranate'],
+[I('tea'),'دورهمی خانوادگی','دور هم نشستن، شام خوردن و تا دیروقت بیدار ماندن.','معمولاً در خانه‌ی بزرگ‌ترها برگزار می‌شود.','Family gathering'],
+[I('nuts'),'آجیل و خوراکی','آجیل، خشکبار، نقل و شیرینی‌های سنتی روی سفره می‌نشینند.','آجیل شب یلدا معمولاً ترکیبی از چند نوع مغز و خشکبار است.','Nuts & treats'],
+[I('candle'),'قصه‌گویی','بزرگ‌ترها خاطره و قصه می‌گویند و فرهنگ شفاهی زنده می‌ماند.','قصه‌ها پلی میان نسل‌هاست.','Storytelling']];
+$('#tg').innerHTML=T.map(t=>`<div class="card trad" tabindex="0" role="button"><div class="e">${t[0]}</div><h3 data-en="${t[4]}">${t[1]}</h3><p>${t[2]}</p><div class="more">${t[3]}</div></div>`).join('');
+$$('.trad').forEach(c=>{c.onclick=()=>c.classList.toggle('open');c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}});
+const O=[[PM,'انار','Pomegranate','نماد زندگی، باروری و تولد دوباره؛ دانه‌های سرخش گرمای زندگی را یادآوری می‌کنند.'],[I('melon'),'هندوانه','Watermelon','باور قدیمی: خوردنش در این شب، گرمای تابستان را برای زمستان ذخیره می‌کند.'],[I('candle'),'شمع','Candles','نماد پیروزی نور بر تاریکی و همراهی در بلندترین شب.'],[I('book'),'دیوان حافظ','Hafez book','فال حافظ، رسم اصلی شب برای شنیدن شعر و امید.'],[I('nuts'),'آجیل','Nuts','خوراکی سنتی که دور هم بودن را شیرین‌تر می‌کند.'],[I('tea'),'چای','Tea','نوشیدنی گرم گفتگوهای طولانی شب.'],[I('boteh'),'پارچه‌ی سنتی','Persian fabric','ترمه و سوزنی، نماد هنر و گرمای خانه.']];
+$('#tb').innerHTML=O.map((o,i)=>`<button class="obj" data-i="${i}" aria-label="${o[1]}">${o[0]}</button>`).join('');
+$('#oinfo').innerHTML='<span data-en="Select an object">یک شیء را انتخاب کنید</span>';
+$$('.obj').forEach(b=>b.onclick=()=>{const o=O[b.dataset.i];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('#oinfo').innerHTML=`<h3 style="color:var(--ac)">${S.lang==='en'?o[2]:o[1]}</h3><p>${o[3]}</p>`});
+/* hafez */
+const H=[['اقبال و امید','الا یا ایها الساقی ادر کأسا و ناولها / که عشق آسان نمود اول ولی افتاد مشکل‌ها','آغاز راه عشق و کار ممکن است دشوار باشد؛ با شکیبایی به نتیجه می‌رسی.'],
+['نیکی و برکت','دوش دیدم که ملایک در میخانه زدند / گل آدم بسرشتند و به پیمانه زدند','شبی از رمز و راز؛ به لطف و مهربانی توجه کن.'],
+['امید پس از غم','یوسف گم‌گشته باز آید به کنعان غم مخور / کلبه احزان شود روزی گلستان غم مخور','روزهای سخت می‌گذرد و امیدی در راه است.'],
+['دل و دلبستگی','دل می‌رود ز دستم صاحب‌دلان خدا را / دردا که راز پنهان خواهد شد آشکارا','احساسی که پنهان کرده‌ای، سرانجام به زبان می‌آید.'],
+['ارزش عشق','اگر آن ترک شیرازی به دست آرد دل ما را / به خال هندویش بخشم سمرقند و بخارا','آنچه دوست داری از دنیا و ثروت باارزش‌تر است.'],
+['جست‌وجوی درون','سالها دل طلب جام جم از ما می‌کرد / وآنچه خود داشت ز بیگانه تمنا می‌کرد','آنچه دنبالش هستی شاید در درون خودت باشد؛ به توانایی‌ات اعتماد کن.'],
+['شور و آغاز','در ازل پرتو حسنت ز تجلی دم زد / عشق پیدا شد و آتش به همه عالم زد','آغازی پرشور در راه است؛ از شروع کردن نترس.'],
+['شادی و بهار','بلبل ز شاخ سرو به گلبانگ پهلوی / می‌خواند دوش درس مقامات معنوی','خبری خوش و دلپذیر در راه است؛ به زیبایی‌های اطرافت توجه کن.'],
+['نجات و امید','دوش وقت سحر از غصه نجاتم دادند / وندر آن ظلمت شب آب حیاتم دادند','پایان غم نزدیک است؛ گشایشی از جایی که انتظارش را نداری می‌رسد.'],
+['مژده و خبر خوش','مژده ای دل که مسیحا نفسی می‌آید / که ز انفاس خوشش بوی کسی می‌آید','خبر یا دیداری دلپذیر در راه است؛ دلت را برای شادی آماده کن.'],
+['جام شادی','ساقیا برخیز و در ده جام را / خاک بر سر کن غم ایام را','وقت رها کردن غم‌های گذشته است؛ لحظه‌ی حال را دریاب.'],
+['دم را غنیمت دان','بیا که قصر امل سخت سست بنیاد است / بیار باده که بنیاد عمر بر باد است','به آرزوهای دور دل نبند؛ از امروز و کنار هم بودن لذت ببر.'],
+['لحظه‌ی خوش','گل در بر و می در کف و معشوق به کام است / سلطان جهانم به چنین روز غلام است','روزی خوش و دلخواه است؛ قدر لحظه‌های خوب را بدان.'],
+['دلبستگی و انتظار','صبا به لطف بگو آن غزال رعنا را / که سر به کوه و بیابان تو داده‌ای ما را','پیامی از کسی که دوستش داری می‌رسد؛ با مهربانی پیش برو.'],
+['زیبایی و نور','روشنی طلعت تو ماه ندارد / پیش تو گل رونق گیاه ندارد','درخششی در تو یا اطرافت هست که دیده نشده؛ با اعتماد جلو برو.'],
+['آرامش درون','خلوت گزیده را به تماشا چه حاجت است / چون کوی دوست هست به صحرا چه حاجت است','پاسخ‌ها نزدیک‌تر از آن است که فکر می‌کنی؛ کمی سکوت و تأمل لازم است.'],
+['آزادگی','غلام همت آنم که زیر چرخ کبود / ز هر چه رنگ تعلق پذیرد آزاد است','از وابستگی‌هایی که تو را سنگین می‌کنند رها شو؛ آزادی ارزش بزرگی است.'],
+['شناخت و بینش','به سرّ جام جم آنگه نظر توانی کرد / که خاک میکده‌ها کحل بصر توانی کرد','با فروتنی و تلاش به بینش می‌رسی؛ از ساده‌ترین چیزها هم بیاموز.'],
+['سلام و دوستی','سلامی چو بوی خوش آشنایی / بدان مردم دیده روشنایی','رابطه‌ای گرم و قدیمی دوباره زنده می‌شود؛ یک پیام ساده کافی است.'],
+['احتیاط و خردمندی','اگر چه باده فرح بخش و باد گل بیز است / به بانگ چنگ مخور می که محتسب تیز است','در لذت‌ها هم هوشیار باش؛ تعادل راز موفقیت است.']];
+let hi=-1,ho=false,dk=[];
+$('#hbtn').onclick=()=>{if(!dk.length)dk=H.map((_,i)=>i).sort(()=>Math.random()-.5);const n=dk.pop();hi=n;const f=H[n],b=$('#book');b.classList.add('open');$('#bk').innerHTML=`<div class="fade"><div class="cnt">فال ${H.length-dk.length} از ${H.length}</div><div class="t">${f[0]}</div><div class="po">${f[1].replace(' / ','<br>')}</div><div class="it"><b>تعبیر</b>${f[2]}</div></div>`;$('#hbtn').textContent=S.lang==='en'?'Another fortune':'یک فال دیگر';ho=true};
+$('#book').onclick=()=>$('#hbtn').click();$('#hcp').onclick=async()=>{try{await navigator.clipboard.writeText($('#bk').innerText);$('#hcp').textContent='✓'}catch(e){}setTimeout(()=>$('#hcp').textContent=S.lang==='en'?'Copy':'کپی',1500)};
+/* gallery */
+const C=['سفره یلدا','انار','هندوانه','سنت‌های ایرانی','طراحی‌های هنری'],GI=[[I('candle'),0,'g1'],[I('tea'),0,'g2'],[PM,1,'g3'],[I('boteh'),1,'g4'],[I('melon'),2,'g5'],[I('melon'),2,'g6'],[I('book'),3,'g7'],[I('boteh'),3,'g8'],[I('moon'),4,'g9'],[I('snowf'),4,'g10']];
+const gr=['#B51F38,#6d1020','#101629,#3a1224','#D8B46A,#a77f2e','#6d1020,#101629'];
+let gf=-1,gv=[],li=0;
+function gal(){gv=GI.map((g,i)=>({...g,i})).filter(g=>gf<0||g[1]===gf);$('#gf').innerHTML=`<button class="${gf<0?'on':''}" data-f="-1">${S.lang==='en'?'All':'همه'}</button>`+C.map((c,i)=>`<button class="${gf===i?'on':''}" data-f="${i}">${c}</button>`).join('');
+$('#gg').innerHTML=gv.map((g,k)=>`<div class="gi" tabindex="0" role="button" data-k="${k}" style="background:linear-gradient(135deg,${gr[g.i%4]});animation-delay:${k*70}ms">${g[0]}<small>${C[g[1]]}</small></div>`).join('');
+$$('#gf button').forEach(b=>b.onclick=()=>{gf=+b.dataset.f;gal()});$$('.gi').forEach(e=>{e.onclick=()=>lb(+e.dataset.k);e.onkeydown=ev=>{if(ev.key==='Enter')lb(+e.dataset.k)}})}
+function lb(k){li=(k+gv.length)%gv.length;const g=gv[li];$('#lbi').innerHTML=g[0];$('#lbi').style.background=`linear-gradient(135deg,${gr[g.i%4]})`;$('#lbt').textContent=C[g[1]];$('#lb').classList.add('show')}
+$('#lx').onclick=()=>$('#lb').classList.remove('show');$('#lp').onclick=()=>lb(li-1);$('#ln').onclick=()=>lb(li+1);
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('show'))return;if(e.key==='Escape')$('#lx').click();const nx=S.lang==='fa'?'ArrowLeft':'ArrowRight',pv=S.lang==='fa'?'ArrowRight':'ArrowLeft';if(e.key===nx)lb(li+1);if(e.key===pv)lb(li-1)});
+/* countdown */
+function ev(){const now=new Date();let f=null;try{f=new Intl.DateTimeFormat('en-u-ca-persian',{timeZone:'Asia/Tehran',month:'numeric',day:'numeric'});if(!f.formatToParts(now).find(x=>x.type==='month'))f=null}catch(e){f=null}
+for(let k=-1;k<400;k++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+k);let ok;
+if(f){const p=f.formatToParts(d);ok=+p.find(x=>x.type==='month').value===9&&+p.find(x=>x.type==='day').value===30}else ok=d.getMonth()===11&&d.getDate()===21;
+if(ok){const st=new Date(d);st.setHours(18,0,0,0);const en=new Date(st.getTime()+12*36e5);if(en>now)return[st,en]}}
+const y=now.getFullYear()+1;return[new Date(y,11,21,18),new Date(y,11,22,6)]}
+const sh=['روز','ساعت','دقیقه','ثانیه'];
+$('#cd').innerHTML=sh.map((l,i)=>`<div class="cdb"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--bd)" stroke-width="5"/><circle class="cr" cx="50" cy="50" r="44" fill="none" stroke="var(--go)" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5"/></svg><b>0</b><span>${l}</span></div>`).join('');
+function tick(){const n=new Date(),[st,en]=ev(),d=st-n,live=n>=st&&n<en;
+if(live){$('#cdmsg').textContent=S.lang==='en'?'🌙 Tonight is Yalda! Happy Yalda!':'🌙 امشب شب یلداست! شب یلدا مبارک!';$$('.cdb b').forEach(b=>b.textContent='0');return}
+$('#cdmsg').textContent='';const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60],m=[365,24,60,60];
+$$('.cdb').forEach((e,i)=>{e.querySelector('b').textContent=v[i];e.querySelector('.cr').style.strokeDashoffset=276.5*(1-v[i]/m[i])})}
+setInterval(tick,1000);tick();
+/* memory */
+let mf=[],mm=0,mv=0,lock=false;
+function mem(){const e=[PM,I('melon'),I('candle'),I('book'),I('nuts'),I('tea'),I('boteh'),I('snowf')];const a=[...e,...e].sort(()=>Math.random()-.5);mf=[];mm=0;mv=0;$('#mem').innerHTML=a.map((x,i)=>`<button class="mc" data-v="${x}" aria-label="card">${x}</button>`).join('');$('#ms').textContent='حرکت: 0 · جفت‌ها: 0/8';
+$$('.mc').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('f')||c.classList.contains('m'))return;c.classList.add('f');mf.push(c);if(mf.length===2){mv++;lock=true;const[a,b]=mf;if(a.dataset.v===b.dataset.v){a.classList.add('m');b.classList.add('m');mm++;lock=false;mf=[];beep(880)}else setTimeout(()=>{a.classList.remove('f');b.classList.remove('f');mf=[];lock=false},800);$('#ms').textContent=`حرکت: ${mv} · جفت‌ها: ${mm}/8`+(mm===8?(bst('mem',mv,1),' 🎉 تبریک!'):'')}})}
+$('#mr').onclick=mem;mem();
+/* quiz */
+const Q=[['«یلدا» به چه معناست؟',['تولد','جشن','زمستان'],0],['یلدا کدام شب سال است؟',['کوتاه‌ترین شب','بلندترین شب','شب برابر روز'],1],['انار در یلدا نماد چیست؟',['سفر','زندگی و تولد دوباره','ثروت'],1],['کدام کتاب شعر برای فال یلدا خوانده می‌شود؟',['دیوان حافظ','کلیله و دمنه','بوستان'],0],['یلدا در چه تاریخ میلادی جشن گرفته می‌شود؟',['۲۱ دسامبر','۱ ژانویه','۲۱ مارس'],0]];
+let qi=0,qs=0;
+function quiz(){if(qi>=Q.length){$('#qq').innerHTML=`<p>امتیاز: ${qs} از ${Q.length}</p><button class="sm" id="qr">شروع دوباره</button>`;$('#qr').onclick=()=>{qi=0;qs=0;quiz()};$('#qs').textContent='پایان';bst('quiz',qs,0);return}
+const q=Q[qi];$('#qs').textContent=`سؤال ${qi+1}/${Q.length} · امتیاز ${qs}`;$('#qq').innerHTML=`<p>${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`;
+$$('#qq .opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q[2];if(ok)qs++;b.classList.add(ok?'ok':'bad');$$('#qq .opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok')});setTimeout(()=>{qi++;quiz()},1000)})}
+quiz();
+/* guess */
+const GS=[[PM,'انار',['انار','سیب','گیلاس']],[I('melon'),'هندوانه',['هندوانه','خربزه','کدو']],[I('candle'),'شمع',['چراغ','شمع','مشعل']],[I('book'),'دیوان حافظ',['قرآن','دیوان حافظ','دفتر']],[I('nuts'),'آجیل',['آجیل','شکلات','نان']]];
+let gi=0,gsc=0;
+function guess(){if(gi>=GS.length){$('#go').innerHTML=`<p>امتیاز: ${gsc}/${GS.length}</p><button class="sm" id="gr">شروع دوباره</button>`;$('#gr').onclick=()=>{gi=0;gsc=0;guess()};$('#gs').textContent='🎉';bst('gs',gsc,0);$('#gs').className='rv2';return}
+const g=GS[gi];$('#gsc').textContent=`مرحله ${gi+1}/${GS.length} · امتیاز ${gsc}`;$('#gs').innerHTML=g[0];$('#gs').className='';$('#go').innerHTML=g[2].slice().sort(()=>Math.random()-.5).map(o=>`<button>${o}</button>`).join('');
+$$('#go button').forEach(b=>b.onclick=()=>{const ok=b.textContent===g[1];if(ok)gsc++;$('#gs').className='rvl';b.classList.add(ok?'ok':'bad');$$('#go button').forEach(x=>{x.disabled=true;if(x.textContent===g[1])x.classList.add('ok')});setTimeout(()=>{gi++;guess()},1100)})}
+guess();
+/* riddles */
+const R=[['قرمزم ولی خون نیستم، تاج دارم اما شاه نیستم؛ دانه‌هایم مثل یاقوت است.',['انار']],['بیرونم سبز و درونم سرخ و شیرین؛ مهمان همیشگی شب بلندم.',['هندوانه']],['می‌سوزم تا دیگران روشن شوند.',['شمع']],['شعرهایم فال می‌شوند و شب یلدا مرا باز می‌کنند.',['حافظ','دیوان حافظ']]];
+let ri=0,rsc=0,rd=false;
+function rid(){$('#rq').textContent=R[ri][0];$('#ri').value='';$('#rf').textContent='';rd=false;$('#rs').textContent=`چیستان ${ri+1}/${R.length} · امتیاز ${rsc}`}
+$('#rc').onclick=()=>{const v=$('#ri').value.trim();if(!v)return;const ok=R[ri][1].some(a=>v.includes(a));if(ok&&!rd){rsc++;rd=true;bst('rid',rsc,0)}$('#rf').textContent=ok?'✅ آفرین، درست است!':'❌ دوباره امتحان کن';$('#rs').textContent=`چیستان ${ri+1}/${R.length} · امتیاز ${rsc}`};
+$('#rn').onclick=()=>{ri=(ri+1)%R.length;if(ri===0)rsc=0;rid()};rid();
+/* greetings */
+const GR=[['شب یلدا را به شما و خانواده‌ی گرامی تبریک می‌گویم. باشد که سالی سرشار از سلامت و موفقیت داشته باشید.','با احترام فراوان، یلدایتان مبارک.'],['یلدات مبارک رفیق! امشب انار و هندوانه و فال حافظ داریم، فقط تو کم بودی 😄🍉','دورهمی‌مون پایدار.'],['شب بلند است و ستاره بی‌شمار؛ یلدایتان به روشنیِ امید و شیرینیِ شعر باد.','شب‌تان پر از نور.'],['به بهانه‌ی بلندترین شب سال، آرزو می‌کنم لحظه‌هایتان گرم و دل‌تان آرام باشد. یلدا مبارک ❤️','با مهر.'],['خانواده‌ی عزیز، شب یلدا یعنی کنار هم بودن. امیدوارم همیشه دور هم باشیم و بخندیم. یلدا مبارک','دوستتان دارم.']];
+let gl=null;
+const gen=()=>{const g=GR[+$('#gst').value];gl=g.join('\n\n');$('#gcard').textContent='🌙\n'+gl+'\n✨ AK STUDIO'};
+$('#gen').onclick=gen;$('#gst').onchange=gen;
+$('#cp').onclick=async()=>{const t=$('#gcard').textContent;try{await navigator.clipboard.writeText(t);$('#cp').textContent='✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#gcard'));getSelection().removeAllRanges();getSelection().addRange(r)}setTimeout(()=>$('#cp').textContent=S.lang==='en'?'Copy':'کپی',1500)};
+$('#sh').onclick=()=>{const t=$('#gcard').textContent;if(navigator.share)navigator.share({text:t}).catch(()=>{});else $('#cp').click()};
+/* scroll */
+const sec=$$('section'),as=$$('#nl a');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');as.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{threshold:.25});sec.forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{$('#top').classList.toggle('show',scrollY>600);const h=document.documentElement;$('#pg').style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';if(scrollY<innerHeight&&!document.body.classList.contains('rm')){$('#moon').style.transform='translateY('+scrollY*.35+'px)';$('#mtn').style.transform='translateY('+scrollY*.12+'px)'}},{passive:true});
+$$('.trad').forEach(c=>{c.addEventListener('pointermove',e=>{if(document.body.classList.contains('rm')||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.transform='perspective(600px) rotateY('+(((e.clientX-r.left)/r.width-.5)*10)+'deg) rotateX('+((.5-(e.clientY-r.top)/r.height)*10)+'deg) translateY(-6px)'});c.addEventListener('pointerleave',()=>c.style.transform='')});$('#top').onclick=()=>scrollTo({top:0});
+const gl2=$('#glow');addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||document.body.classList.contains('rm'))return;gl2.style.opacity=1;gl2.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+$('#yr').textContent=new Date().getFullYear();
+/* extras */
+let BS={};try{BS=JSON.parse(localStorage.getItem('yalda_best'))||{}}catch(e){}
+function bst(k,v,low){if(BS[k]==null||(low?v<BS[k]:v>BS[k])){BS[k]=v;try{localStorage.setItem('yalda_best',JSON.stringify(BS))}catch(e){}}showB()}
+function showB(){const g=(k,u)=>BS[k]==null?'—':BS[k]+u;$('#best').innerHTML='<h3 style="color:var(--ac)">رکوردهای شما</h3><div class="stats" style="margin:10px 0 0"><div><b>'+g('mem','')+'</b><span>حافظه (کم‌ترین حرکت)</span></div><div><b>'+g('quiz','/5')+'</b><span>کوییز</span></div><div><b>'+g('gs','/5')+'</b><span>حدس نماد</span></div><div><b>'+g('rid','/4')+'</b><span>چیستان</span></div></div>'}
+showB();
+let MM=[];try{MM=JSON.parse(localStorage.getItem('yalda_mem'))||[]}catch(e){}
+const msave=()=>{try{localStorage.setItem('yalda_mem',JSON.stringify(MM))}catch(e){}};
+function mrender(){$('#ml').innerHTML=MM.map((m,i)=>'<div class="mi"><p></p><button data-i="'+i+'" aria-label="حذف">✕</button></div>').join('');$$('#ml .mi p').forEach((p,i)=>p.textContent=MM[i].t+' — '+MM[i].d);$$('#ml .mi button').forEach(b=>b.onclick=()=>{MM.splice(+b.dataset.i,1);msave();mrender()})}
+$('#ma').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;MM.unshift({t,d:new Date().toLocaleDateString('fa-IR')});msave();$('#mt').value='';mrender()};mrender();
+let pl=[],pt=0;
+$('#plb').onclick=()=>{pl=$('#pl').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);pt=0;$('#turn').textContent=pl.length?'نوبت '+pl[0]+'؛ دکمه‌ی «فال بگیر» را بزنید':''};
+$('#hbtn').addEventListener('click',()=>{if(!pl.length)return;const w=pl[pt%pl.length];pt++;$('#turn').textContent='فال '+w+' آمد · نوبت بعدی: '+pl[pt%pl.length]});
+function wrap(x,t,w){const out=[];t.split('\n').forEach(par=>{let l='';par.split(' ').forEach(wd=>{const n=l?l+' '+wd:wd;if(x.measureText(n).width>w&&l){out.push(l);l=wd}else l=n});out.push(l)});return out}
+let gblob=null;
+async function mkCard(){if(!gl)gen();try{await document.fonts.load('900 96px Vazirmatn')}catch(e){}
+const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#101629');g.addColorStop(1,'#4a1020');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.strokeStyle='#D8B46A';x.lineWidth=4;x.strokeRect(40,40,1000,1270);x.lineWidth=1.5;x.strokeRect(62,62,956,1226);
+for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.7+')';x.beginPath();x.arc(Math.random()*1080,80+Math.random()*420,Math.random()*2.2+.5,0,6.3);x.fill()}
+const rg=x.createRadialGradient(490,330,10,540,380,170);rg.addColorStop(0,'#ef5a73');rg.addColorStop(.5,'#B51F38');rg.addColorStop(1,'#4d0a17');x.fillStyle=rg;x.beginPath();x.arc(540,390,150,0,6.3);x.fill();
+x.fillStyle='#8a1a2e';x.beginPath();x.moveTo(468,268);x.lineTo(484,196);x.lineTo(516,244);x.lineTo(540,188);x.lineTo(564,244);x.lineTo(596,196);x.lineTo(612,268);x.fill();
+x.textAlign='center';x.direction='rtl';x.fillStyle='#D8B46A';x.font='900 96px Vazirmatn,Tahoma,sans-serif';x.fillText('شب یلدا مبارک',540,680);
+x.fillStyle='#F7EEDC';x.font='500 44px Vazirmatn,Tahoma,sans-serif';let y=770;
+wrap(x,gl.replace(/\n\n/g,'\n'),860).slice(0,9).forEach(l=>{x.fillText(l,540,y);y+=78});
+const nm=$('#gname').value.trim();if(nm){x.fillStyle='#D8B46A';x.font='700 48px Vazirmatn,Tahoma,sans-serif';x.fillText('با مهر، '+nm,540,1170)}
+x.direction='ltr';x.fillStyle='rgba(216,180,106,.8)';x.font='28px Georgia,serif';x.fillText('A K   S T U D I O',540,1250);
+return new Promise(res=>c.toBlob(b=>res(b),'image/png'))}
+$('#gimgb').onclick=async()=>{const b=await mkCard();gblob=b;const u=URL.createObjectURL(b);$('#gimg').src=u;$('#gimg').style.display='block';$('#gtip').style.display='block';try{const a=document.createElement('a');a.href=u;a.download='yalda-card.png';a.click()}catch(e){}
+try{const f=new File([b],'yalda-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))$('#sh').onclick=()=>navigator.share({files:[f],text:'شب یلدا مبارک'}).catch(()=>{})}catch(e){}};
+/* init + real loader */
+apply();rs();gal();snow();
+let p=0;const lc=$('#lc'),pc=$('#pct');
+function setP(v){p=Math.max(p,v);lc.style.strokeDashoffset=276.5*(1-p/100);pc.textContent=Math.round(p)+'%'}
+const st={dom:false,font:false,load:false};
+const upd=()=>{setP(10+(st.dom?30:0)+(st.font?30:0)+(st.load?30:0));if(st.dom&&st.font&&st.load)setTimeout(()=>{$('#loader').classList.add('done');$('#loader').setAttribute('aria-hidden','true')},500)};
+upd();
+st.dom=true;upd();setTimeout(()=>$('#loader').classList.add('done'),10000);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{st.font=true;upd()});
+if(document.readyState==='complete'){st.load=true;upd()}else addEventListener('load',()=>{st.load=true;upd()});
+addEventListener('pointerdown',function f(){if(S.mus)music(true);removeEventListener('pointerdown',f)},{once:true});
+</script>
+</body>
+</html>
